@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI/GUI Presentation Slides</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .accordion-header:hover {
+            background-color: #f9fafb;
+        }
+        .accordion-content {
+            display: none;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .accordion-header.active + .accordion-content {
+            display: block;
+        }
+        .card-grid-item {
+            transition: all 0.2s ease-in-out;
+        }
+        .process-step {
+            transition: all 0.2s ease-in-out;
+            border-color: #d1d5db;
+        }
+        .process-step:hover {
+            border-color: #6366f1;
+            transform: scale(1.03);
+        }
+
+        /* --- New Slide-Specific Styles --- */
+        .slide-page {
+            min-height: 100vh;
+            display: none; /* Hidden by default, JavaScript manages visibility */
+            padding: 4rem;
+            max-width: 1200px; /* Constrain slide width for presentation view */
+            margin: 0 auto;
+            animation: slideIn 0.5s ease-out;
+        }
+        .slide-page.active {
+            display: block;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Fixed Footer/Controls */
+        .slide-controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #1e1b4b; /* Indigo-900 for high contrast */
+            color: white;
+            padding: 1rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+        .control-button {
+            @apply px-6 py-2 rounded-full font-semibold text-white transition-all duration-200;
+            background-color: #6366f1; /* Indigo-500 */
+        }
+        .control-button:hover {
+            background-color: #4f46e5; /* Indigo-600 */
+            transform: scale(1.05);
+        }
+        .control-button:disabled {
+            @apply opacity-50 cursor-not-allowed;
+            background-color: #3f3f46; /* Gray-700 */
+            transform: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <div id="presentation-container">
+
+        <div id="slide-title" class="slide-page active">
+            <div class="flex flex-col h-full justify-center text-center py-20">
+                <h1 class="text-7xl font-extrabold text-indigo-700 mb-6">Interactive Guide to UI & GUI</h1>
+                <p class="text-3xl text-gray-600 mb-12 font-light">Software Architecture and Design: An In-Depth Presentation</p>
+
+                <div class="max-w-3xl mx-auto bg-indigo-50 border-l-8 border-indigo-600 text-indigo-800 p-8 rounded-xl shadow-2xl">
+                    <h4 class="text-2xl font-bold mb-3">Core Philosophy</h4>
+                    <p class="text-xl">
+                        **Good design is not just about appearance.** It’s about bridging the gap between users and technology, making software **intuitive, efficient, and enjoyable**.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-ui" class="slide-page">
+            <h2 class="text-5xl font-bold text-indigo-700 mb-8">🖥️ User Interface (UI)</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="col-span-2">
+                    <h3 class="text-3xl font-semibold text-gray-700 mb-4">Definition & Importance</h3>
+                    <p class="text-xl text-gray-700 mb-8">
+                        The **User Interface (UI)** is the point of communication between a user and a computer system. It interprets user input into system commands and presents the system's output to the user.
+                    </p>
+                    <ul class="list-disc list-inside text-xl text-gray-700 space-y-3 p-4 bg-gray-100 rounded-lg shadow-inner">
+                        <li>**How It Works:** Input (click) $\rightarrow$ UI converts to command $\rightarrow$ System processes $\rightarrow$ Output (visual change).</li>
+                        <li>**Importance:** A well-designed UI is crucial for **usability, efficiency, and user satisfaction**, directly impacting a software system's success.</li>
+                    </ul>
+                </div>
+
+                <div class="col-span-2">
+                    <h3 class="text-3xl font-semibold text-gray-700 mt-6 mb-4">Types of User Interfaces</h3>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="card-grid-item bg-white p-5 rounded-lg shadow-md border border-gray-200">
+                            <span class="text-4xl block mb-2">⌨️</span>
+                            <p class="font-bold text-indigo-600">Command Line (CLI)</p>
+                            <p class="text-sm text-gray-500">Text-based commands (e.g., Terminal).</p>
+                        </div>
+                        <div class="card-grid-item bg-white p-5 rounded-lg shadow-md border border-gray-200">
+                            <span class="text-4xl block mb-2">📋</span>
+                            <p class="font-bold text-indigo-600">Menu-Driven</p>
+                            <p class="text-sm text-gray-500">Options presented in sequential menus (e.g., ATM).</p>
+                        </div>
+                        <div class="card-grid-item bg-white p-5 rounded-lg shadow-md border border-gray-200">
+                            <span class="text-4xl block mb-2">🎨</span>
+                            <p class="font-bold text-indigo-600">Graphical (GUI)</p>
+                            <p class="text-sm text-gray-500">Visual elements, icons, and windows (e.g., Windows OS).</p>
+                        </div>
+                        <div class="card-grid-item bg-white p-5 rounded-lg shadow-md border border-gray-200">
+                            <span class="text-4xl block mb-2">🗣️</span>
+                            <p class="font-bold text-indigo-600">Natural Language</p>
+                            <p class="text-sm text-gray-500">Voice or text communication (e.g., Siri, Alexa).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-gui" class="slide-page">
+            <h2 class="text-5xl font-bold text-indigo-700 mb-8">🎨 Graphical User Interface (GUI)</h2>
+            <p class="text-xl text-gray-700 mb-10">
+                The **GUI** is a subset of the UI that uses **graphical elements** like icons, windows, and buttons for interaction. It made computing accessible to the mass market by replacing complex text commands with intuitive visual elements and pointing devices (WIMP: Windows, Icons, Menus, Pointer).
+            </p>
+            
+            <h3 class="text-3xl font-semibold text-gray-700 mb-6">Common GUI Elements</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="bg-gray-100 p-6 rounded-xl text-center shadow-lg border-2 border-indigo-200">
+                    <span class="text-5xl">🪟</span>
+                    <p class="font-bold mt-2 text-lg">Windows</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl text-center shadow-lg border-2 border-indigo-200">
+                    <span class="text-5xl">📜</span>
+                    <p class="font-bold mt-2 text-lg">Menus</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl text-center shadow-lg border-2 border-indigo-200">
+                    <span class="text-5xl">📁</span>
+                    <p class="font-bold mt-2 text-lg">Icons</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl text-center shadow-lg border-2 border-indigo-200">
+                    <span class="text-5xl">🔘</span>
+                    <p class="font-bold mt-2 text-lg">Buttons</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl text-center shadow-lg border-2 border-indigo-200">
+                    <span class="text-5xl">✏️</span>
+                    <p class="font-bold mt-2 text-lg">Textboxes</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl text-center shadow-lg border-2 border-indigo-200">
+                    <span class="text-5xl">🔧</span>
+                    <p class="font-bold mt-2 text-lg">Toolbars</p>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-indigo-50 border-l-4 border-indigo-500 text-indigo-800 p-6 rounded-lg shadow">
+                <h4 class="text-xl font-semibold mb-2">Key takeaway:</h4>
+                <p>
+                    **All GUIs are UIs, but not all UIs are GUIs.** For example, a Command Line Interface (CLI) is a UI, but it is not a GUI.
+                </p>
+            </div>
+        </div>
+
+        <div id="slide-design" class="slide-page">
+            <h2 class="text-5xl font-bold text-indigo-700 mb-8">🎯 Design of User Interface</h2>
+            
+            <h3 class="text-3xl font-semibold text-gray-700 mb-6">Core Design Goals</h3>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h4 class="text-2xl font-semibold text-indigo-600 mb-2">Easy to Use</h4>
+                    <p class="text-gray-700">Simple to understand and navigate for all users.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h4 class="text-2xl font-semibold text-indigo-600 mb-2">Efficient</h4>
+                    <p class="text-gray-700">Minimal effort and time required to complete tasks.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h4 class="text-2xl font-semibold text-indigo-600 mb-2">Attractive</h4>
+                    <p class="text-gray-700">Visually appealing and creates a pleasant experience.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h4 class="text-2xl font-semibold text-indigo-600 mb-2">Consistent</h4>
+                    <p class="text-gray-700">Predictable behavior and uniform layout across the application.</p>
+                </div>
+            </div>
+
+            <h3 class="text-3xl font-semibold text-gray-700 mb-6">Key Usability Principles (Heuristics)</h3>
+            <div id="accordion-container" class="space-y-4">
+                <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+                    <div class="accordion-header p-4 active">
+                        <h4 class="text-xl font-semibold text-indigo-700 flex justify-between items-center">
+                            Visibility of System Status 
+                            <span class="accordion-icon text-indigo-500 text-2xl font-light">−</span>
+                        </h4>
+                    </div>
+                    <div class="accordion-content" style="display: block; max-height: 100px; padding-top: 1.25rem; padding-bottom: 1.25rem;">
+                        <p class="px-5 pb-5 text-gray-700">The system should always keep users informed about what’s happening through appropriate feedback (e.g., progress bars, loading indicators).</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+                    <div class="accordion-header p-4">
+                        <h4 class="text-xl font-semibold text-indigo-700 flex justify-between items-center">
+                            User Control and Freedom
+                            <span class="accordion-icon text-indigo-500 text-2xl font-light">+</span>
+                        </h4>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="px-5 pb-5 text-gray-700">Users need a sense of control and a clear way to back out of mistakes (e.g., "Undo" button, "Cancel" option).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-considerations" class="slide-page">
+            <h2 class="text-5xl font-bold text-indigo-700 mb-8">🌍 Design Considerations</h2>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <div>
+                    <h3 class="text-3xl font-semibold text-gray-700 mb-4">Accessibility</h3>
+                    <p class="text-lg text-gray-700 mb-4">
+                        Ensuring software is usable by people with **disabilities** (visual, auditory, cognitive, motor).
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4 text-lg">
+                        <li>Sufficient **color contrast**.</li>
+                        <li>Alternative text (**alt text**) for images.</li>
+                        <li>Full **keyboard navigation**.</li>
+                        <li>Clear fonts and simple layouts.</li>
+                    </ul>
+                    <div class="chart-container mt-6">
+                        <canvas id="accessibilityChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-semibold text-gray-700 mb-4">Modern Trends</h3>
+                    <div class="space-y-4">
+                        <div class="card-grid-item bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                            <h4 class="text-xl font-semibold text-indigo-600">Responsive Design</h4>
+                            <p class="text-gray-700 text-sm">Interface adjusts automatically to all screen sizes (mobile, desktop).</p>
+                        </div>
+                        <div class="card-grid-item bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                            <h4 class="text-xl font-semibold text-indigo-600">Dark Mode</h4>
+                            <p class="text-gray-700 text-sm">Alternative color scheme for reduced eye strain.</p>
+                        </div>
+                        <div class="card-grid-item bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                            <h4 class="text-xl font-semibold text-indigo-600">Minimalist Design</h4>
+                            <p class="text-gray-700 text-sm">Focuses on simplicity and clear hierarchy, removing clutter.</p>
+                        </div>
+                        <div class="card-grid-item bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                            <h4 class="text-xl font-semibold text-indigo-600">Microinteractions</h4>
+                            <p class="text-gray-700 text-sm">Small animations for instant feedback (e.g., button press effect).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-process" class="slide-page">
+            <h2 class="text-5xl font-bold text-indigo-700 mb-8">🔄 UI Development Process</h2>
+            <p class="text-xl text-gray-700 mb-10">
+                A structured, iterative process ensuring the final product is user-centered and meets both user needs and business goals.
+            </p>
+
+            <h3 class="text-3xl font-semibold text-gray-700 mb-6 text-center">7-Phase Process Flow</h3>
+            <div class="flex flex-wrap justify-center items-center gap-4 text-sm">
+                <div class="process-step bg-white p-3 rounded-lg shadow-md border-2 w-40 text-center">
+                    <p class="font-semibold text-indigo-700">1. Requirement Gathering</p>
+                </div>
+                <span class="text-2xl font-semibold text-gray-400">→</span>
+                <div class="process-step bg-white p-3 rounded-lg shadow-md border-2 w-40 text-center">
+                    <p class="font-semibold text-indigo-700">2. Design</p>
+                </div>
+                <span class="text-2xl font-semibold text-gray-400">→</span>
+                <div class="process-step bg-white p-3 rounded-lg shadow-md border-2 w-40 text-center">
+                    <p class="font-semibold text-indigo-700">3. Prototyping</p>
+                </div>
+                <span class="text-2xl font-semibold text-gray-400">→</span>
+                <div class="process-step bg-white p-3 rounded-lg shadow-md border-2 w-40 text-center">
+                    <p class="font-semibold text-indigo-700">4. Implementation</p>
+                </div>
+                <span class="text-2xl font-semibold text-gray-400">→</span>
+                <div class="process-step bg-white p-3 rounded-lg shadow-md border-2 w-40 text-center">
+                    <p class="font-semibold text-indigo-700">5. Testing</p>
+                </div>
+                <span class="text-2xl font-semibold text-gray-400">→</span>
+                <div class="process-step bg-white p-3 rounded-lg shadow-md border-2 w-40 text-center">
+                    <p class="font-semibold text-indigo-700">6. Deployment</p>
+                </div>
+                <span class="text-2xl font-semibold text-gray-400">→</span>
+                <div class="process-step bg-white p-3 rounded-lg shadow-md border-2 w-40 text-center">
+                    <p class="font-semibold text-indigo-700">7. Maintenance</p>
+                </div>
+            </div>
+
+            <h3 class="text-3xl font-semibold text-gray-700 mt-12 mb-6">Key Phases Summary</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                    <h4 class="text-xl font-semibold text-indigo-600">Phase 1: Planning</h4>
+                    <p class="text-gray-700 text-sm">Focuses on user research, defining requirements, wireframing, and creating high-fidelity mockups.</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                    <h4 class="text-xl font-semibold text-indigo-600">Phase 2: Building</h4>
+                    <p class="text-gray-700 text-sm">Involves interactive prototyping and writing the final, functional code for the interface (implementation).</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                    <h4 class="text-xl font-semibold text-indigo-600">Phase 3: Launch</h4>
+                    <p class="text-gray-700 text-sm">Includes rigorous usability testing, deploying to production, and continuous maintenance and updates.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="slide-qa" class="slide-page">
+            <div class="flex flex-col h-full justify-center text-center py-20">
+                <h2 class="text-6xl font-extrabold text-indigo-700 mb-6">Thank You</h2>
+                <p class="text-3xl text-gray-600 mb-12 font-light">Questions & Discussion</p>
+
+                <div class="max-w-2xl mx-auto bg-indigo-100 border-l-8 border-indigo-500 text-indigo-800 p-8 rounded-xl shadow-2xl">
+                    <h4 class="text-2xl font-bold mb-3">Key Summary</h4>
+                    <p class="text-xl">
+                        A successful interface is one that is invisible: users focus on their **tasks**, not the interface itself.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="slide-controls">
+        <button id="prev-slide" class="control-button" disabled>← Previous</button>
+        <span id="slide-counter" class="text-lg font-mono">Slide 1 of 7</span>
+        <button id="next-slide" class="control-button">Next →</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide-page');
+            const prevButton = document.getElementById('prev-slide');
+            const nextButton = document.getElementById('next-slide');
+            const slideCounter = document.getElementById('slide-counter');
+            let currentSlideIndex = 0;
+
+            function updateSlide() {
+                // Hide all slides
+                slides.forEach((slide, index) => {
+                    slide.classList.remove('active');
+                    slide.style.display = 'none'; 
+                    // Re-run chart setup only for the active slide
+                    if (index === currentSlideIndex && slide.id === 'slide-considerations') {
+                        createAccessibilityChart();
+                    }
+                });
+
+                // Show the current slide
+                slides[currentSlideIndex].classList.add('active');
+                slides[currentSlideIndex].style.display = 'block';
+
+                // Update controls
+                prevButton.disabled = currentSlideIndex === 0;
+                nextButton.disabled = currentSlideIndex === slides.length - 1;
+                slideCounter.textContent = `Slide ${currentSlideIndex + 1} of ${slides.length}`;
+            }
+
+            prevButton.addEventListener('click', () => {
+                if (currentSlideIndex > 0) {
+                    currentSlideIndex--;
+                    updateSlide();
+                }
+            });
+
+            nextButton.addEventListener('click', () => {
+                if (currentSlideIndex < slides.length - 1) {
+                    currentSlideIndex++;
+                    updateSlide();
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                    nextButton.click();
+                } else if (e.key === 'ArrowLeft') {
+                    prevButton.click();
+                }
+            });
+
+            // Chart Initialization (Must be separate function for re-run)
+            function createAccessibilityChart() {
+                const ctx = document.getElementById('accessibilityChart');
+                if (!ctx) return;
+                
+                // Destroy previous chart instance if it exists to prevent overlap
+                if (ctx.chart) {
+                    ctx.chart.destroy();
+                }
+
+                ctx.chart = new Chart(ctx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Visual', 'Auditory', 'Cognitive', 'Motor'],
+                        datasets: [{
+                            label: 'Accessibility Domains',
+                            data: [1, 1, 1, 1],
+                            backgroundColor: [
+                                '#6366f1', '#818cf8', '#a5b4fc', '#c7d2fe',
+                            ],
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 15,
+                                    font: { size: 14, family: 'sans-serif' }
+                                }
+                            },
+                            tooltip: { enabled: true } // Tooltip enabled for presentation
+                        },
+                        cutout: '60%'
+                    }
+                });
+            }
+
+            // Accordion functionality for the design slide (optional for presentation, but included)
+            const accordionContainer = document.getElementById('accordion-container');
+            if (accordionContainer) {
+                accordionContainer.addEventListener('click', (e) => {
+                    const header = e.target.closest('.accordion-header');
+                    if (!header) return;
+
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('.accordion-icon');
+                    
+                    header.classList.toggle('active');
+
+                    if (header.classList.contains('active')) {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        content.style.paddingTop = '1.25rem';
+                        content.style.paddingBottom = '1.25rem';
+                        icon.textContent = '−';
+                    } else {
+                        content.style.maxHeight = '0';
+                        content.style.paddingTop = '0';
+                        content.style.paddingBottom = '0';
+                        icon.textContent = '+';
+                    }
+                });
+            }
+
+            // Initial load
+            updateSlide();
+        });
+    </script>
+</body>
+</html>
